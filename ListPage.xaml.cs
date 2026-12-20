@@ -40,6 +40,10 @@ public partial class ListPage : ContentPage, IQueryAttributable
             await service.SaveShopListAsync(slist);
             await Shell.Current.GoToAsync("..");
         }
+        catch (InvalidOperationException ex)
+        {
+            await DisplayAlertAsync("Descriere duplicată", ex.Message, "OK");
+        }
         catch (HttpRequestException ex)
         {
             await DisplayAlertAsync("Eroare",

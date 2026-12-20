@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="../ShoppingListAPI/ShoppingListAPI.csproj" Id="8cf8e7e6-2553-40fd-805c-bbdfcc092598" />
-  <Project Path="PopescuDorianIoanLab7.csproj" />
+  <Project Path="PopescuDorianIoanLab7.csproj">
+    <BuildDependency Project="../ShoppingListAPI/ShoppingListAPI.csproj" />
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

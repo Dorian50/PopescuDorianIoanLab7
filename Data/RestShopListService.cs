@@ -1,5 +1,6 @@
-﻿using System.Net.Http.Json;
-using PopescuDorianIoanLab7.Models;
+﻿using PopescuDorianIoanLab7.Models;
+using System.Net;
+using System.Net.Http.Json;
 
 namespace PopescuDorianIoanLab7.Data;
 
@@ -19,12 +20,29 @@ public class RestShopListService : IShopListService
             ?? [];
     }
 
+
+    // GET api/shoplists/search?text=... → listele care conțin textul
+    public async Task<List<ShopList>> SearchShopListsAsync(string text)
+    {
+        return await client.GetFromJsonAsync<List<ShopList>>(
+            $"api/shoplists/search?text={Uri.EscapeDataString(text)}")
+            ?? [];
+    }
+
+
     // lista noua (ID = 0) → POST; lista existenta → PUT
     public async Task SaveShopListAsync(ShopList slist)
     {
         HttpResponseMessage response = slist.ID == 0
             ? await client.PostAsJsonAsync("api/shoplists", slist)
             : await client.PutAsJsonAsync($"api/shoplists/{slist.ID}", slist);
+
+        if (response.StatusCode == HttpStatusCode.Conflict)
+        {
+            throw new InvalidOperationException(
+                "Există deja o listă cu această descriere.");
+        }
+
         response.EnsureSuccessStatusCode();
     }
 
