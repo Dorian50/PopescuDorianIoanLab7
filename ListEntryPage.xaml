@@ -10,15 +10,8 @@
                      Clicked="OnShopListAddedClicked" />
     </ContentPage.ToolbarItems>
 
-    
     <VerticalStackLayout>
 
-       
-        <SearchBar x:Name="searchBar"
-                   Placeholder="Search lists..."
-                   TextChanged="OnSearchTextChanged" />
-
-     
         <CollectionView x:Name="collectionView"
                         Margin="20"
                         SelectionMode="Single"
@@ -33,15 +26,9 @@
                 <DataTemplate x:DataType="models:ShopList">
                     <VerticalStackLayout Padding="0,8">
 
-                        
                         <Label Text="{Binding Description}" FontSize="18" />
 
-                      
                         <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
-                               FontSize="13" TextColor="Gray" />
-
-                        
-                        <Label Text="{Binding Budget, StringFormat='{0:N2} lei'}"
                                FontSize="13" TextColor="Gray" />
 
                     </VerticalStackLayout>
